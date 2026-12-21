@@ -152,7 +152,7 @@ function unquoteText(body: string): string {
   const triple = /^'''([\s\S]*)'''$/.exec(body)
 
   if (triple !== null) {
-    return triple[1]?.trim() ?? ''
+    return dedent(triple[1] ?? '')
   }
 
   const single = /^'([\s\S]*)'$/.exec(body)
@@ -169,4 +169,21 @@ function unquoteText(body: string): string {
   }
 
   return body
+}
+
+/**
+ * A triple-quoted note without the indent it was written at, as the parser
+ * itself reads one: the body sits indented inside its table, and keeping that
+ * indent pushed every line of the note to the right once line breaks showed.
+ */
+function dedent(text: string): string {
+  const lines = text.split('\n')
+  const indent = Math.min(
+    ...lines.filter((line) => line.trim() !== '').map((line) => /^[ \t]*/.exec(line)?.[0].length ?? 0),
+  )
+
+  return lines
+    .map((line) => line.slice(Number.isFinite(indent) ? indent : 0))
+    .join('\n')
+    .trim()
 }

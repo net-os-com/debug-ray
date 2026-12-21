@@ -124,7 +124,7 @@ export type ErdColumn = {
   increment: boolean
   /** A `default:` setting, already unquoted. */
   defaultValue: string | null
-  /** A `note:` setting, shown as a dot on the row and in its tooltip. */
+  /** A `note:` setting, shown as an icon on the row that opens it on hover. */
   note: string | null
   /** Set when this column is the local side of a foreign key. */
   references: { table: string; column: string } | null

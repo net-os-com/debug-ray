@@ -1,7 +1,8 @@
 import type { Point } from './arrange'
 import { enumFor } from './enums'
 import { headerColorOf, type ErdColumn, type ErdEnum, type ErdTable } from './model'
-import { KeyIcon, LinkIcon, NoteIcon } from './icons'
+import { KeyIcon, LinkIcon } from './icons'
+import { NoteHint } from './note-hint'
 import { useDrag } from './use-drag'
 
 type TableCardProps = {
@@ -46,11 +47,7 @@ export function TableCard({
     >
       <div className="erd-card__head" style={{ background: headerColorOf(table) }}>
         <span className="erd-card__name">{table.label}</span>
-        {table.note === null ? null : (
-          <span className="erd-card__note" title={table.note}>
-            <NoteIcon />
-          </span>
-        )}
+        {table.note === null ? null : <NoteHint className="erd-card__note" note={table.note} />}
         <span className="erd-card__scope">{table.scope}</span>
       </div>
       {table.columns.map((column) => (
@@ -72,7 +69,9 @@ export function TableCard({
           >
             {column.name}
           </span>
-          {column.note === null ? null : <span className="erd-card__dot" />}
+          {column.note === null ? null : (
+            <NoteHint className="erd-card__col-note" note={column.note} />
+          )}
           <span
             className={
               enumFor(enums, column.type) === null
@@ -115,10 +114,6 @@ function tooltip(column: ErdColumn, enums: ErdEnum[]): string {
 
   if (column.references !== null) {
     parts.push(`→ ${column.references.table}.${column.references.column}`)
-  }
-
-  if (column.note !== null) {
-    parts.push(column.note)
   }
 
   return parts.join(' · ')

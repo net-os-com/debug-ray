@@ -7333,11 +7333,41 @@ body.is-resizing {
   white-space: nowrap;
 }
 
-.erd-card__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 99rem;
-  background: var(--t3);
+.erd-card__col-note,
+.erd-col__note {
+  display: flex;
+  color: var(--t3);
+}
+
+.erd-card__col-note:hover,
+.erd-col__note:hover {
+  color: var(--t1);
+}
+
+.erd-card__col-note svg,
+.erd-col__note svg {
+  width: 13px;
+  height: 13px;
+}
+
+.erd-note-popover {
+  position: fixed;
+  z-index: 30;
+  max-width: 340px;
+  max-height: calc(100vh - 16px);
+  overflow: hidden;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  box-shadow: var(--shadow-lg);
+  color: var(--t1);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
 .erd-card__type {
@@ -7582,6 +7612,7 @@ body.is-resizing {
   font-size: 13px;
   line-height: 1.55;
   color: var(--t2);
+  white-space: pre-wrap;
 }
 
 .erd-inspector__cross,

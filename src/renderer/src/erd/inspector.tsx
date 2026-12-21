@@ -3,6 +3,7 @@ import { eloquentRelations, modelName } from './eloquent'
 import { CloseIcon, PlusIcon } from './icons'
 import { groupColorOf, headerColorOf, SWATCHES, type ErdColumn, type ErdModel, type ErdTable } from './model'
 import { setGroup } from './group-patch'
+import { NoteHint } from './note-hint'
 import {
   addColumn,
   deleteColumn,
@@ -359,6 +360,7 @@ function ColumnRow({
           {column.name}
         </span>
         <span className="erd-col__flags">{flagsOf(column)}</span>
+        {column.note === null ? null : <NoteHint className="erd-col__note" note={column.note} />}
         <span className="erd-col__type">{column.type}</span>
       </button>
 
